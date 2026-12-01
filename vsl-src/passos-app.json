@@ -1,0 +1,14 @@
+[
+  { "js": "new Promise(r => { const t = setInterval(() => { if (window.hf && hf.pronto()) { clearInterval(t); r(true); } }, 200); })", "espera": 500 },
+  { "js": "hf.start(); true", "espera": 9000 },
+  { "js": "hf.next(); true", "espera": 6000 },
+  { "js": "hf.curtir(); true", "espera": 2500 },
+  { "js": "hf.next(); true", "espera": 6000 },
+  { "js": "hf.guardar(); true", "espera": 2500 },
+  { "js": "hf.next(); true", "espera": 8000 },
+  { "js": "hf.next(); true", "espera": 7000 },
+  { "js": "hf.licao(); true", "espera": 5500 },
+  { "js": "hf.fecharLicao(); true", "espera": 800 },
+  { "js": "hf.cat('jesus'); true", "espera": 7500 },
+  { "js": "hf.descansar(); true", "espera": 5000 }
+]

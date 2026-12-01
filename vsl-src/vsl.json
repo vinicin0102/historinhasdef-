@@ -1,0 +1,31 @@
+{
+  "voz": "EXAVITQu4vr4xnSDxMaL",
+  "voz_nome": "Sarah (ElevenLabs, voz padrão)",
+  "modelo": "eleven_multilingual_v2",
+  "blocos": [
+    { "fala": "Você entrega o celular pro seu filho assistir um desenho da Bíblia. Cinco minutos depois... ele está assistindo o quê?",
+      "legenda": "Você entrega o celular pro seu filho assistir um desenho da Bíblia. Cinco minutos depois… ele está assistindo O QUÊ?",
+      "destaque": ["desenho da Bíblia", "O QUÊ?"], "clip": "dor", "de": 0, "est": 7.6 },
+    { "fala": "No YouTube, um vídeo puxa o outro. Desenhos estranhos, personagens que você nem conhece, valores que não são os da sua casa. E você só descobre quando já foi.",
+      "legenda": "No YouTube, um vídeo puxa o outro. Desenhos estranhos, personagens que você nem conhece, valores que não são os da sua casa. E você só descobre quando já foi.",
+      "destaque": ["um vídeo puxa o outro", "Desenhos estranhos", "nem conhece", "da sua casa", "quando já foi"], "clip": "dor", "de": "continua", "est": 10.2 },
+    { "fala": "Foi por isso que a gente criou o Historinhas da Fé.",
+      "legenda": "Foi por isso que a gente criou o Historinhas da Fé.",
+      "destaque": ["Historinhas da Fé"], "clip": "logo", "de": 0, "est": 3.4 },
+    { "fala": "Aqui, cada vídeo foi escolhido a dedo: só histórias e músicas da Bíblia, em vídeos curtinhos. É só arrastar pra cima.",
+      "legenda": "Aqui, cada vídeo foi escolhido a dedo: só histórias e músicas da Bíblia, em vídeos curtinhos. É só arrastar pra cima.",
+      "destaque": ["escolhido a dedo", "só histórias e músicas da Bíblia", "arrastar pra cima"], "clip": "app", "de": 5.2, "est": 7.6 },
+    { "fala": "Não tem comentário, não tem chat, e não aparece nada fora da nossa lista.",
+      "legenda": "Não tem comentário, não tem chat, e não aparece nada fora da nossa lista.",
+      "destaque": ["Não tem comentário", "não tem chat", "nada fora da nossa lista"], "clip": "app", "de": 14.2, "est": 5.0 },
+    { "fala": "Cada historinha vem com uma lição e o versículo, pra vocês conversarem depois.",
+      "legenda": "Cada historinha vem com uma lição e o versículo, pra vocês conversarem depois.",
+      "destaque": ["lição", "versículo"], "clip": "app", "de": 41.8, "est": 5.0 },
+    { "fala": "E quem decide o tempo de tela é você. Acabou o tempo, o app para sozinho.",
+      "legenda": "E quem decide o tempo de tela é VOCÊ. Acabou o tempo, o app para sozinho.",
+      "destaque": ["VOCÊ", "para sozinho"], "clip": "app", "de": 55.9, "est": 5.0 },
+    { "fala": "Tudo isso por dezenove e noventa por mês, com sete dias de garantia. Toque no botão e dê ao seu filho um feed em que você pode confiar.",
+      "legenda": "Tudo isso por R$ 19,90 por mês, com 7 dias de garantia. Toque no botão e dê ao seu filho um feed em que você pode confiar.",
+      "destaque": ["R$ 19,90 por mês", "7 dias de garantia", "você pode confiar"], "clip": "oferta", "de": 0, "est": 8.6, "embaixo": true }
+  ]
+}

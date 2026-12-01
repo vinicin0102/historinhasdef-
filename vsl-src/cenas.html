@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cenas da VSL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Cenas da VSL gravadas em 405x720 (9:16). ?cena=dor | logo | oferta */
+:root{--night:#0d0f2b;--night-2:#23265a;--star:#ffd54a;--on-star:#2a1d00;--cloud:#f6f4ff;--mist:#b4b2dd;--heart:#ff5c7a;--alert:#ff4d4d;--ok:#1f8a5c;
+  --display:"Baloo 2","Trebuchet MS",sans-serif;--body:"Nunito",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--body);color:var(--cloud)}
+.stage{position:relative;width:405px;height:720px;overflow:hidden;background:var(--night)}
+[hidden]{display:none!important}
+
+/* ---------- DOR ---------- */
+.feed{position:absolute;inset:0;transition:transform .55s cubic-bezier(.7,0,.3,1)}
+.card{position:absolute;left:0;right:0;height:720px;overflow:hidden}
+.card .bg{position:absolute;inset:0}
+.card .meta{position:absolute;left:18px;right:80px;bottom:40px;display:flex;flex-direction:column;gap:6px}
+.card .meta small{font-weight:800;font-size:14px;color:#ddd}
+.card .meta b{font-family:var(--display);font-size:24px;line-height:1.1}
+.card .side{position:absolute;right:14px;bottom:60px;display:flex;flex-direction:column;gap:18px;align-items:center;font-size:12px;font-weight:800}
+.card .side span{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center}
+.ok-badge{position:absolute;top:70px;left:18px;background:var(--ok);color:#fff;font-weight:900;font-size:15px;padding:8px 14px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.blur{position:absolute;inset:-40px;filter:blur(22px) saturate(1.4)}
+.glitch{animation:glitch 1.2s steps(2) infinite}
+@keyframes glitch{0%{transform:translate(0)}50%{transform:translate(-6px,3px)}100%{transform:translate(4px,-2px)}}
+.qmark{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:120px;color:rgba(255,255,255,.22)}
+.tag{position:absolute;top:70px;left:18px;right:18px;font-weight:900;font-size:16px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.55);border:2px solid var(--alert);color:#fff;display:flex;gap:8px;align-items:center}
+.tag i{width:22px;height:22px;flex:none;border-radius:50%;background:var(--alert);display:grid;place-items:center;font-style:normal;font-size:15px}
+.comment{position:absolute;left:18px;right:60px;bottom:150px;background:rgba(255,255,255,.95);color:#222;border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(.6);opacity:0;transition:all .35s ease}
+.comment.on{transform:none;opacity:1}
+.comment small{display:block;font-size:11px;color:#777;margin-bottom:2px}
+.timer{position:absolute;z-index:3;top:20px;right:16px;background:rgba(0,0,0,.6);border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px;display:flex;gap:6px;align-items:center}
+.timer b{color:var(--alert);font-variant-numeric:tabular-nums}
+.alarm{position:absolute;z-index:4;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,40,40,0) 40%,rgba(255,40,40,.55));opacity:0;transition:opacity .6s}
+.alarm.on{opacity:1}
+
+/* ---------- LOGO ---------- */
+.logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 70% at 50% 30%,#2b2f78 0%,var(--night) 70%)}
+.logo svg{width:150px;height:150px;animation:spin 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin{from{transform:scale(.2) rotate(-140deg);opacity:0}}
+.logo b{font-family:var(--display);font-weight:800;font-size:50px;line-height:.92;text-align:center;animation:up .8s ease .5s both}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20% 18%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 75% 12%,#fffa 50%,transparent 51%),radial-gradient(2.5px 2.5px at 85% 40%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 12% 55%,#fff8 50%,transparent 51%),radial-gradient(3px 3px at 60% 30%,#ffd54aaa 50%,transparent 51%),radial-gradient(2px 2px at 35% 78%,#fff8 50%,transparent 51%),radial-gradient(2.5px 2.5px at 80% 82%,#ffd54a99 50%,transparent 51%);animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.4}}
+.hl{color:var(--star)}
+
+/* ---------- OFERTA ---------- */
+.offer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 26px 120px;background:radial-gradient(120% 70% at 50% 20%,#2b2f78 0%,var(--night) 70%);text-align:center}
+.plan{width:100%;background:var(--cloud);color:#17183d;border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;align-items:center;box-shadow:0 10px 0 var(--star);animation:up .7s ease both}
+.plan small{font-weight:900;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#5a5c99}
+.plan .amt{display:flex;align-items:baseline;gap:4px}
+.plan .amt i{font-style:normal;font-family:var(--display);font-weight:800;font-size:26px}
+.plan .amt b{font-family:var(--display);font-weight:800;font-size:76px;line-height:.9}
+.plan .amt span{font-weight:800;font-size:20px;color:#4b4c7a}
+.plan .per{font-weight:800;font-size:15px;color:#4b4c7a}
+.seal{display:flex;gap:10px;align-items:center;font-weight:900;font-size:17px;animation:up .7s ease .5s both}
+.seal span{width:44px;height:44px;border-radius:50%;background:var(--star);color:var(--on-star);display:grid;place-items:center;font-family:var(--display);font-size:24px}
+.cta{background:var(--star);color:var(--on-star);font-family:var(--display);font-weight:800;font-size:26px;padding:16px 40px;border-radius:999px;box-shadow:0 7px 0 #b8890c;animation:up .7s ease .9s both, pulse 1.6s ease-in-out 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.credits{position:absolute;left:18px;right:18px;bottom:14px;font-size:10px;font-weight:700;color:#8f8dc0;text-align:center;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+
+<template id="t-dor">
+  <div class="timer" id="timer" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/></svg>Assistindo há <b id="min">5 min</b></div>
+  <div class="feed" id="feed">
+    <!-- 0: desenho bíblico (ok) -->
+    <div class="card" style="top:0">
+      <svg class="bg" viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f9a"/><stop offset=".55" stop-color="#ff8f8a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+        <rect width="280" height="600" fill="url(#ceu)"/>
+        <g fill="none" stroke-width="12" opacity=".85"><path d="M10 330a130 130 0 0 1 260 0" stroke="#ff5c7a"/><path d="M22 330a118 118 0 0 1 236 0" stroke="#ffd54a"/><path d="M34 330a106 106 0 0 1 212 0" stroke="#4fd8a0"/><path d="M46 330a94 94 0 0 1 188 0" stroke="#5aa8ff"/></g>
+        <rect x="96" y="290" width="88" height="44" rx="6" fill="#8a5a3c"/><path d="M88 292l52-30 52 30z" fill="#6b4329"/>
+        <path d="M40 334h200l-22 48H62z" fill="#a8693f"/><path d="M0 380q35-18 70 0t70 0 70 0 70 0v220H0z" fill="#2f63c9"/><path d="M0 404q35-14 70 0t70 0 70 0 70 0v196H0z" fill="#1f4aa3"/>
+      </svg>
+      <span class="ok-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Desenho da Bíblia</span>
+      <div class="meta"><small>Começou bem…</small><b>A Arca de Noé</b></div>
+    </div>
+    <!-- 1: desenho bizarro (gerado no Flow) -->
+    <div class="card" style="top:720px;background:#000">
+      <video class="bg" src="flow/c1.mp4" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video>
+      <div class="tag"><i>!</i>Desenho estranho que você nunca viu</div>
+      <div class="comment" data-c><small>usuário desconhecido</small>oi, quantos anos vc tem?</div>
+      <div class="meta"><small>Próximo vídeo automático</small><b>████ ██ ███████</b></div>
+    </div>
+    <!-- 2: mascote assustador -->
+    <div class="card" style="top:1440px;background:#000">
+      <video class="bg" src="flow/c4.mp4" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video>
+      <div class="tag"><i>!</i>Personagem que você nem conhece</div>
+      <div class="meta"><small>Recomendado para você</small><b>████ ██████ ███</b></div>
+    </div>
+    <!-- 3: pegadinha -->
+    <div class="card" style="top:2160px;background:#000">
+      <video class="bg" src="flow/c2.mp4" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video>
+      <div class="tag"><i>!</i>"Pegadinha" que a criança vai imitar</div>
+      <div class="comment" data-c><small>comentário</small>kkkkk faz igual 🤪</div>
+      <div class="meta"><small>Mais vídeos como este</small><b>███ ████ █████</b></div>
+    </div>
+    <!-- 4: unboxing -->
+    <div class="card" style="top:2880px;background:#000">
+      <video class="bg" src="flow/c3.mp4" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:cover"></video>
+      <div class="tag"><i>!</i>Valores que não são os da sua casa</div>
+      <div class="meta"><small>Em alta para crianças</small><b>███ ████ █████</b></div>
+    </div>
+  </div>
+  <div class="alarm" id="alarm"></div>
+</template>
+
+<template id="t-logo">
+  <div class="logo"><div class="stars"></div>
+    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1c1f4a"/><path d="M17 7l2.9 6 6.6.9-4.8 4.6 1.2 6.5L17 21.9 11.1 25l1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffd54a"/></svg>
+    <b>Historinhas<br><span class="hl">da Fé</span></b>
+  </div>
+</template>
+
+<template id="t-oferta">
+  <div class="offer"><div class="stars"></div>
+    <div class="plan">
+      <small>Plano Família</small>
+      <div class="amt"><i>R$</i><b>19,90</b><span>/mês</span></div>
+      <span class="per">menos de R$ 0,70 por dia</span>
+    </div>
+    <div class="seal"><span>7</span>dias de garantia · sem fidelidade</div>
+    <div class="cta">Assinar agora</div>
+    <div class="credits">Desenhos no app: Amarelinha, MBK · O Mundo Bíblico Kids, Salinha das Crianças e Historinhas de Ninar, licença Creative Commons (CC BY).</div>
+  </div>
+</template>
+
+<script>
+const cena = new URLSearchParams(location.search).get("cena") || "dor";
+const stage = document.getElementById("stage");
+stage.append(document.getElementById("t-" + cena).content.cloneNode(true));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// A linha do tempo começa quando o gravador chama window.play()
+window.play = async () => {
+  if (cena !== "dor") {   // reinicia as animações do começo
+    stage.replaceChildren(document.getElementById("t-" + cena).content.cloneNode(true));
+    return;
+  }
+  const feed = document.getElementById("feed"), timer = document.getElementById("timer"), min = document.getElementById("min");
+  let atual = 0;
+  const go = i => {
+    const v = feed.children[i].querySelector("video");
+    if (v) { v.currentTime = 0; v.play().catch(() => {}); }
+    feed.style.transform = `translateY(${-720 * i}px)`;
+    const ant = feed.children[atual].querySelector("video");
+    atual = i;
+    if (ant) setTimeout(() => ant.pause(), 700);
+  };
+  // espera os vídeos terem dados suficientes
+  await Promise.all([...feed.querySelectorAll("video")].map(v => v.readyState >= 3 ? 0 :
+    new Promise(ok => { const t = setTimeout(ok, 4000); v.addEventListener("canplaythrough", () => { clearTimeout(t); ok(); }, { once: true }); })));
+  window.diag = [...feed.querySelectorAll("video")].map(v => v.readyState + "/" + (v.error ? v.error.code : "ok"));
+  const comentario = i => { const c = feed.children[i].querySelector("[data-c]"); if (c) c.classList.add("on"); };
+  await wait(4000);              // começou bem
+  timer.hidden = false;
+  go(1); await wait(900); comentario(1);
+  let m = 5; const tick = setInterval(() => { if (m < 47) { m++; min.textContent = m + " min"; } }, 300);
+  await wait(2700); go(2);
+  await wait(3400); go(3); await wait(900); comentario(3);
+  await wait(2500); go(4);
+  await wait(1800); clearInterval(tick); min.textContent = "47 min";
+  document.getElementById("alarm").classList.add("on");
+};
+</script>
+</body>
+</html>

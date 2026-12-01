@@ -65,89 +65,28 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .trust span{display:flex;align-items:center;gap:8px}
 .trust svg{flex:none}
 
-/* VSL dentro do celular */
+/* VSL em vídeo dentro do celular */
 .vsl-col{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .vsl-label{font-size:14px;font-weight:800;color:var(--cloud-2);display:flex;gap:8px;align-items:center}
-.phone{position:relative;width:310px;max-width:100%;aspect-ratio:310/640;border-radius:46px;background:var(--night);border:10px solid var(--night-2);box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden;color:var(--cloud)}
-.vsl{position:absolute;inset:0;overflow:hidden}
-.scene{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
-.scene.on{opacity:1;pointer-events:auto}
-.scene.end.on{z-index:5}
-.scene svg.full{position:absolute;inset:0;width:100%;height:100%}
-.bars{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;gap:4px}
-.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
-.bars i b{display:block;height:100%;width:0;background:#fff}
-.bars i.done b{width:100%}
-.bars i.now b{animation:fill linear forwards}
-.vsl.paused .bars i.now b{animation-play-state:paused}
-@keyframes fill{to{width:100%}}
-.vsl-top{position:absolute;z-index:5;top:26px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
-.vsl-top .ui-brand{font-family:var(--display);font-weight:800;font-size:15px}
-.mute{width:38px;height:38px;border-radius:50%;background:rgba(13,15,43,.55);display:grid;place-items:center}
-.caption{position:absolute;z-index:5;left:14px;right:14px;bottom:22px;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2;text-align:center;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.6);min-height:2.4em}
-.caption mark{background:var(--star);color:var(--on-star);padding:0 6px;border-radius:6px}
-.tap{position:absolute;z-index:4;inset:0}
-.poster{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 70% at 50% 20%,#2b2f78 0%,var(--night) 70%);text-align:center;padding:24px}
-.poster h3{font-size:30px;line-height:1.05}
+.phone{position:relative;width:320px;max-width:100%;aspect-ratio:9/16;border-radius:40px;background:var(--night);border:10px solid var(--night-2);box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden;color:var(--cloud)}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--night)}
+.vsl-tap{position:absolute;z-index:2;inset:0}
+.vsl-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.2)}
+.vsl-bar i{display:block;height:100%;width:0;background:var(--star)}
+.mute{position:absolute;z-index:3;bottom:18px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(13,15,43,.6);display:grid;place-items:center}
+.unmute{position:absolute;z-index:3;left:50%;bottom:24px;transform:translateX(-50%);background:var(--star);color:var(--on-star);font-weight:900;font-size:14px;padding:10px 16px;border-radius:999px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 0 var(--star-deep);white-space:nowrap}
+.poster{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:24px 20px 40px;text-align:center;background:linear-gradient(rgba(13,15,43,0) 30%,rgba(13,15,43,.92) 75%)}
+.poster h3{font-size:28px;line-height:1.05}
 .poster p{font-size:15px;color:var(--cloud-2);font-weight:700}
 .play{width:88px;height:88px;border-radius:50%;background:var(--star);color:var(--on-star);display:grid;place-items:center;box-shadow:0 8px 0 var(--star-deep);animation:pulse 2s ease-in-out infinite}
 .play svg{margin-left:6px}
 @keyframes pulse{50%{transform:scale(1.06)}}
-.pausebadge{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none}
+.pausebadge{position:absolute;z-index:3;inset:0;display:grid;place-items:center;pointer-events:none}
 .pausebadge div{width:80px;height:80px;border-radius:50%;background:rgba(13,15,43,.65);display:grid;place-items:center}
-.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 12%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 85% 40%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 12% 55%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 60% 30%,#ffd54a99 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 70%,#fff7 50%,transparent 51%)}
-.on .stars{animation:twinkle 2.4s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.45}}
-
-/* cenas */
-.feed{position:absolute;left:28px;right:28px;top:96px;bottom:130px;display:flex;flex-direction:column;gap:12px}
-.fc{flex:1;border-radius:22px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;font-family:var(--display);font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.fc.a{background:linear-gradient(160deg,#5aa8ff,#2f63c9)}
-.fc.b{background:linear-gradient(160deg,#ffb36b,#ff6b8b)}
-.fc.c{background:linear-gradient(160deg,#4fd8a0,#1f8a5c)}
-.fc.x{background:repeating-linear-gradient(135deg,#3a3c55 0 14px,#2c2e45 14px 28px);color:#c9c7ee;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:28px}
-.fc.x small{font-family:var(--body);font-size:13px;font-weight:800;color:#ffb4a6}
-.on .feed{animation:feedup 2.6s ease-in-out infinite}
-@keyframes feedup{0%,30%{transform:translateY(0)}50%,80%{transform:translateY(-18px)}100%{transform:translateY(0)}}
-.s2 .fc.x{animation:none}
-.on .fc.x{animation:shake .5s ease 1s 2}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.logo-big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-bottom:90px}
-.logo-big b{font-family:var(--display);font-weight:800;font-size:34px;line-height:.95;text-align:center}
-.on .logo-big svg{animation:spin 1.2s cubic-bezier(.2,.8,.2,1)}
-@keyframes spin{from{transform:scale(.3) rotate(-120deg);opacity:0}}
-.ui-acts{position:absolute;right:12px;bottom:130px;display:flex;flex-direction:column;gap:12px}
-.ui-acts span{width:42px;height:42px;border-radius:50%;background:rgba(13,15,43,.6);display:grid;place-items:center}
-.ui-acts span.like{background:var(--heart)}
-.on .ui-acts span.like{animation:pop .6s ease 1.5s}
-@keyframes pop{40%{transform:scale(1.35)}}
-.sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--cloud);color:var(--ink);border-radius:26px 26px 0 0;padding:26px 20px;display:flex;flex-direction:column;gap:10px;transform:translateY(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1) .3s}
-.on .sheet{transform:none}
-.sheet .tag{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3)}
-.sheet h4{margin:0;font-family:var(--display);font-size:24px;line-height:1.05}
-.sheet p{font-size:15px;line-height:1.45;color:var(--ink-2)}
-.sheet .ref{font-weight:800;color:var(--indigo);font-size:14px}
-.restscene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px 110px;background:radial-gradient(120% 70% at 50% 0%,#2b2f78 0%,var(--night) 60%);text-align:center}
-.moon{width:80px;height:80px;border-radius:50%;box-shadow:-16px 9px 0 0 var(--star);transform:translateX(10px)}
-.on .moon{animation:rise 1s ease}
-@keyframes rise{from{transform:translate(10px,30px);opacity:0}}
-.restscene b{font-family:var(--display);font-size:30px;line-height:1}
-.timer{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--cloud-2)}
-.checks{position:absolute;left:22px;right:22px;top:90px;display:flex;flex-direction:column;gap:14px}
-.checks div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:18px;padding:14px;font-weight:800;font-size:16px;opacity:0;transform:translateX(-20px)}
-.on .checks div{animation:slidein .45s ease forwards}
-.on .checks div:nth-child(2){animation-delay:.6s}
-.on .checks div:nth-child(3){animation-delay:1.2s}
-@keyframes slidein{to{opacity:1;transform:none}}
-.checks span{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ok);display:grid;place-items:center}
-.pricescene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:110px;text-align:center}
-.pricescene small{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--star)}
-.pricescene b{font-family:var(--display);font-weight:800;font-size:62px;line-height:1}
-.pricescene span{font-size:16px;font-weight:700;color:var(--cloud-2)}
-.on .pricescene b{animation:pop .6s ease .2s}
-.endscene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 24px 110px;text-align:center}
+.endscene{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 24px;text-align:center;background:rgba(13,15,43,.88)}
 .endscene b{font-family:var(--display);font-size:28px;line-height:1.05}
 .replay{font-weight:800;font-size:14px;color:var(--cloud-2);text-decoration:underline}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 12%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 85% 40%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 12% 55%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 60% 30%,#ffd54a99 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 70%,#fff7 50%,transparent 51%)}
 
 /* Cartões e listas */
 section.block{padding-block:88px;display:flex;flex-direction:column;gap:40px}
@@ -290,113 +229,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         </div>
       </div>
 
-      <!-- Mini VSL -->
+      <!-- VSL -->
       <div class="vsl-col">
-        <span class="vsl-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd54a" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Entenda em menos de 1 minuto</span>
+        <span class="vsl-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd54a" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Assista: menos de 1 minuto</span>
         <div class="phone">
-          <div class="vsl" id="vsl" aria-label="Vídeo explicativo do Historinhas da Fé">
-            <div class="bars" id="bars" aria-hidden="true"></div>
-            <div class="vsl-top">
-              <span class="ui-brand">Historinhas <span class="hl">da Fé</span></span>
-              <button class="mute" id="vslMute" type="button" aria-label="Desligar a narração"></button>
-            </div>
-
-            <!-- 1: feed -->
-            <div class="scene" data-s="0">
-              <div class="feed" aria-hidden="true">
-                <div class="fc a">Noé e a arca<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
-                <div class="fc b">Davi e Golias<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
-                <div class="fc c">Jonas<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
-              </div>
-            </div>
-            <!-- 2: qualquer coisa -->
-            <div class="scene s2" data-s="1">
-              <div class="feed" aria-hidden="true" style="animation:none">
-                <div class="fc a">Noé e a arca<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
-                <div class="fc x">???<small>Próximo vídeo: qualquer coisa</small></div>
-                <div class="fc x">???<small>Comentários abertos</small></div>
-              </div>
-            </div>
-            <!-- 3: logo -->
-            <div class="scene" data-s="2">
-              <div class="stars"></div>
-              <div class="logo-big">
-                <svg width="96" height="96" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1c1f4a"/><path d="M17 7l2.9 6 6.6.9-4.8 4.6 1.2 6.5L17 21.9 11.1 25l1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffd54a"/></svg>
-                <b>Historinhas<br><span class="hl">da Fé</span></b>
-              </div>
-            </div>
-            <!-- 4: app -->
-            <div class="scene" data-s="3">
-              <svg class="full" viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f9a"/><stop offset=".55" stop-color="#ff8f8a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
-                <rect width="280" height="600" fill="url(#ceu)"/>
-                <g fill="none" stroke-width="12" opacity=".85"><path d="M10 330a130 130 0 0 1 260 0" stroke="#ff5c7a"/><path d="M22 330a118 118 0 0 1 236 0" stroke="#ffd54a"/><path d="M34 330a106 106 0 0 1 212 0" stroke="#4fd8a0"/><path d="M46 330a94 94 0 0 1 188 0" stroke="#5aa8ff"/></g>
-                <rect x="96" y="290" width="88" height="44" rx="6" fill="#8a5a3c"/><path d="M88 292l52-30 52 30z" fill="#6b4329"/>
-                <rect x="112" y="302" width="16" height="16" rx="3" fill="#ffd54a"/><rect x="152" y="302" width="16" height="16" rx="3" fill="#ffd54a"/>
-                <path d="M40 334h200l-22 48H62z" fill="#a8693f"/><path d="M48 350h184" stroke="#7a4a2b" stroke-width="4"/>
-                <path d="M0 380q35-18 70 0t70 0 70 0 70 0v220H0z" fill="#2f63c9"/><path d="M0 404q35-14 70 0t70 0 70 0 70 0v196H0z" fill="#1f4aa3"/>
-              </svg>
-              <div class="ui-acts" aria-hidden="true">
-                <span class="like"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
-                <span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span>
-              </div>
-            </div>
-            <!-- 5: lição -->
-            <div class="scene" data-s="4">
-              <svg class="full" viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="280" height="600" fill="url(#ceu)"/><path d="M0 380q35-18 70 0t70 0 70 0 70 0v220H0z" fill="#2f63c9"/></svg>
-              <div class="sheet">
-                <span class="tag">Lição de hoje</span>
-                <h4>Noé, construa um barcão!</h4>
-                <p>Noé obedeceu a Deus mesmo quando ninguém entendia o porquê.</p>
-                <span class="ref">Para ler juntos: Gênesis 6</span>
-              </div>
-            </div>
-            <!-- 6: descanso -->
-            <div class="scene" data-s="5">
-              <div class="restscene">
-                <div class="stars"></div>
-                <span class="timer">20 minutos de hoje: concluídos</span>
-                <div class="moon" aria-hidden="true"></div>
-                <b>Hora de <span class="hl">descansar</span></b>
-              </div>
-            </div>
-            <!-- 7: checks -->
-            <div class="scene" data-s="6">
-              <div class="checks">
-                <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Vídeos escolhidos a dedo</div>
-                <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Sem comentários e sem chat</div>
-                <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Tempo de tela com fim</div>
-              </div>
-            </div>
-            <!-- 8: preço -->
-            <div class="scene" data-s="7">
-              <div class="stars"></div>
-              <div class="pricescene">
-                <small>Plano Família</small>
-                <b>R$ 19,90</b>
-                <span>por mês · menos de R$ 0,70 por dia</span>
-              </div>
-            </div>
-            <!-- 9: fim -->
-            <div class="scene end" data-s="8">
-              <div class="stars"></div>
-              <div class="endscene">
-                <b>Comece hoje a<br><span class="hl">hora da historinha</span></b>
-                <a class="btn btn-star big" href="#preco" id="vslCta">Assinar agora</a>
-                <button class="replay" id="vslReplay" type="button">Assistir de novo</button>
-              </div>
-            </div>
-
-            <button class="tap" id="vslTap" type="button" aria-label="Pausar ou continuar o vídeo"></button>
-            <p class="caption" id="caption" aria-live="polite"></p>
-            <div class="pausebadge" id="vslPaused" hidden><div><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></div></div>
-
-            <div class="poster" id="poster">
-              <div class="stars"></div>
-              <button class="play" id="vslPlay" type="button" aria-label="Assistir o vídeo explicativo"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
-              <h3>O que é o<br>Historinhas <span class="hl">da Fé?</span></h3>
-              <p>Assista com som · 50 segundos</p>
-            </div>
+          <video id="vslVideo" src="vsl.mp4" poster="vsl-poster.jpg" playsinline preload="metadata" aria-label="Vídeo explicativo do Historinhas da Fé"></video>
+          <button class="vsl-tap" id="vslTap" type="button" aria-label="Pausar ou continuar o vídeo"></button>
+          <button class="mute" id="vslMute" type="button" aria-label="Desligar o som" hidden></button>
+          <button class="unmute" id="vslUnmute" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Toque para ouvir</button>
+          <div class="pausebadge" id="vslPaused" hidden><div><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></div></div>
+          <div class="vsl-bar" aria-hidden="true"><i id="vslProg"></i></div>
+          <div class="endscene" id="vslEnd" hidden>
+            <div class="stars"></div>
+            <b>Comece hoje a<br><span class="hl">hora da historinha</span></b>
+            <a class="btn btn-star big" href="#preco">Assinar por R$ 19,90</a>
+            <button class="replay" id="vslReplay" type="button">Assistir de novo</button>
+          </div>
+          <div class="poster" id="poster">
+            <button class="play" id="vslPlay" type="button" aria-label="Assistir o vídeo explicativo"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+            <h3>Você sabe o que seu filho<br><span class="hl">está assistindo?</span></h3>
+            <p>Assista com som · 58 segundos</p>
           </div>
         </div>
       </div>
@@ -618,75 +470,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
 <script>
 (() => {
-  // Roteiro da mini VSL: legenda (tela) e fala (narração por voz do navegador)
-  const CENAS = [
-    { leg: "Seu filho ama vídeos curtinhos.", fala: "Seu filho ama vídeos curtinhos: arrasta, assiste, arrasta de novo.", ms: 5000 },
-    { leg: "Mas no YouTube comum, depois de um desenho bíblico, pode vir <mark>qualquer coisa</mark>.", fala: "Mas no YouTube comum, depois de um desenho bíblico, pode vir qualquer coisa.", ms: 5800 },
-    { leg: "Por isso criamos o Historinhas da Fé.", fala: "Por isso criamos o Historinhas da Fé.", ms: 3800 },
-    { leg: "Histórias da Bíblia em vídeos de 1 minuto, num feed igual aos Reels. Só que <mark>escolhido a dedo</mark>.", fala: "Histórias e músicas da Bíblia em vídeos de um minuto, num feed igual ao dos Reels. Só que escolhido a dedo.", ms: 7500 },
-    { leg: "Cada vídeo traz uma lição e o versículo para conversar em família.", fala: "Cada vídeo traz uma lição simples e o versículo, para vocês conversarem em família.", ms: 6000 },
-    { leg: "Você decide o tempo de tela. Quando acaba: <mark>hora de descansar</mark>.", fala: "E quem decide o tempo de tela é você. Quando acaba, aparece: hora de descansar.", ms: 6200 },
-    { leg: "Sem comentários. Sem chat. Sem surpresas.", fala: "Sem comentários, sem chat, sem surpresas.", ms: 4200 },
-    { leg: "Tudo isso por <mark>R$ 19,90</mark> por mês.", fala: "Tudo isso por dezenove e noventa por mês. Menos de setenta centavos por dia.", ms: 5600 },
-    { leg: "", fala: "Toque em assinar e comece hoje a hora da historinha.", ms: 4200 }
-  ];
   const $ = id => document.getElementById(id);
-  const vsl = $("vsl"), scenes = [...vsl.querySelectorAll(".scene")], cap = $("caption");
-  const bars = CENAS.map(() => { const i = document.createElement("i"); i.append(document.createElement("b")); $("bars").append(i); return i; });
-  const tts = "speechSynthesis" in window;
-  let voz = null, som = true, atual = 0, tocando = false, token = 0;
-
-  function escolherVoz(){
-    if (!tts) return;
-    const vs = speechSynthesis.getVoices();
-    voz = vs.find(v => /pt[-_]BR/i.test(v.lang) && /google|natural|online/i.test(v.name))
-       || vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null;
-  }
-  if (tts) { escolherVoz(); speechSynthesis.onvoiceschanged = escolherVoz; }
-
+  const v = $("vslVideo");
   const ICON_ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
   const ICON_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 5M22 9l-5 5"/></svg>';
-  function desenharSom(){ $("vslMute").innerHTML = som ? ICON_ON : ICON_OFF; $("vslMute").setAttribute("aria-label", som ? "Desligar a narração" : "Ligar a narração"); }
-  desenharSom();
-
-  function falar(texto){
-    return new Promise(ok => {
-      if (!som || !tts || !voz) return ok();
-      const u = new SpeechSynthesisUtterance(texto);
-      u.voice = voz; u.lang = voz.lang; u.rate = 1.03; u.pitch = 1.08;
-      u.onend = u.onerror = () => ok();
-      speechSynthesis.speak(u);
-    });
-  }
-  function mostrar(k){
-    scenes.forEach((s, j) => s.classList.toggle("on", j === k));
-    cap.innerHTML = CENAS[k].leg;
-    bars.forEach((b, j) => {
-      b.className = j < k ? "done" : j === k ? "now" : "";
-      const fill = b.firstChild; fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
-      if (j === k) fill.style.animationDuration = CENAS[k].ms + "ms";
-    });
-  }
-  async function rodar(de){
-    const meu = ++token; tocando = true; vsl.classList.remove("paused"); $("vslPaused").hidden = true;
-    for (let k = de; k < CENAS.length; k++) {
-      if (meu !== token) return;
-      atual = k; mostrar(k);
-      await Promise.all([new Promise(r => setTimeout(r, CENAS[k].ms)), falar(CENAS[k].fala)]);
-    }
-    if (meu === token) { tocando = false; bars.forEach(b => b.className = "done"); }
-  }
-  function pausar(){ token++; tocando = false; if (tts) speechSynthesis.cancel(); vsl.classList.add("paused"); $("vslPaused").hidden = false; }
-
-  $("vslPlay").onclick = () => {
-    // a voz precisa começar dentro do clique em alguns celulares
-    if (tts) { speechSynthesis.cancel(); escolherVoz(); }
-    $("poster").hidden = true; rodar(0);
+  const somUI = () => {
+    $("vslMute").innerHTML = v.muted ? ICON_OFF : ICON_ON;
+    $("vslMute").setAttribute("aria-label", v.muted ? "Ligar o som" : "Desligar o som");
+    $("vslUnmute").hidden = !v.muted;
   };
-  $("vslTap").onclick = () => { if (atual === CENAS.length - 1 && !tocando) return; tocando ? pausar() : rodar(atual); };
-  $("vslMute").onclick = () => { som = !som; desenharSom(); if (!som && tts) speechSynthesis.cancel(); };
-  $("vslReplay").onclick = () => { if (tts) speechSynthesis.cancel(); rodar(0); };
-  document.addEventListener("visibilitychange", () => { if (document.hidden && tocando) pausar(); });
+  const tocar = () => { $("poster").hidden = true; $("vslEnd").hidden = true; $("vslMute").hidden = false; v.play().catch(() => { v.muted = true; v.play(); }).finally(somUI); };
+
+  $("vslPlay").onclick = () => { v.muted = false; tocar(); };
+  $("vslTap").onclick = () => { if (v.paused) { v.play(); } else { v.pause(); } };
+  $("vslMute").onclick = () => { v.muted = !v.muted; somUI(); };
+  $("vslUnmute").onclick = () => { v.muted = false; somUI(); };
+  $("vslReplay").onclick = () => { v.currentTime = 0; tocar(); };
+  v.addEventListener("play", () => $("vslPaused").hidden = true);
+  v.addEventListener("pause", () => { if (!v.ended) $("vslPaused").hidden = false; });
+  v.addEventListener("timeupdate", () => { $("vslProg").style.width = (v.currentTime / (v.duration || 1) * 100) + "%"; });
+  v.addEventListener("ended", () => { $("vslEnd").hidden = false; $("vslPaused").hidden = true; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && !v.paused) v.pause(); });
 
   // Barra fixa no celular depois do topo
   const sticky = $("sticky");

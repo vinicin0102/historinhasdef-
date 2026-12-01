@@ -1,0 +1,5 @@
+﻿[
+  { "js": "new Promise(r => { const vs = [...document.querySelectorAll('video')]; const t0 = Date.now(); const k = setInterval(() => { if (vs.every(v => v.readyState >= 3) || Date.now() - t0 > 8000) { clearInterval(k); r(vs.map(v => v.readyState + '/' + (v.error ? v.error.code : 'ok')).join(' ')); } }, 200); })", "log": true, "pre": true },
+  { "js": "window.play(); true", "espera": 18000 }
+]
+

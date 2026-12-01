@@ -194,7 +194,10 @@ select,input{font:inherit;font-weight:800;font-size:1rem;padding:10px 14px;borde
   </section>
 </div>
 
-<script src="videos.js"></script>
+<script>
+  // ?lista=cc usa os vídeos de licença Creative Commons (videos-cc.js)
+  document.write('<script src="' + (new URLSearchParams(location.search).get("lista") === "cc" ? "videos-cc.js" : "videos.js") + '"><\/script>');
+</script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -381,6 +384,21 @@ select,input{font:inherit;font-weight:800;font-size:1rem;padding:10px 14px;borde
 
   addEventListener("resize", () => list[idx] && layoutCover(list[idx]));
   list = filtered(); show(0, 1);
+
+  // Modo de gravação (?demo): controles para o roteiro da VSL
+  if (new URLSearchParams(location.search).has("demo")) {
+    window.hf = {
+      start: () => $("btnStart").click(),
+      next, prev,
+      licao: () => $("btnLicao").click(),
+      fecharLicao: () => $("sheetClose").click(),
+      curtir: () => $("btnLike").click(),
+      guardar: () => $("btnFav").click(),
+      cat: k => setCat(k),
+      descansar: () => rest(),
+      pronto: () => ready
+    };
+  }
 })();
 </script>
 </body>

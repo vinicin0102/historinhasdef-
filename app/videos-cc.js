@@ -1,0 +1,28 @@
+// Lista com vídeos de licença Creative Commons (CC BY): podem ser usados, inclusive comercialmente, com crédito ao canal.
+// Abra o app com ?lista=cc para usar esta lista. Detalhes de cada canal em CONTEUDO.md.
+window.VIDEOS = [
+  { id: "ORzSDzzPrNk", titulo: "Sobe, sobe na arca!", canal: "MBK · O Mundo Bíblico Kids", cat: "musica", inicio: 8, fim: 75,
+    licao: "Os bichinhos entraram na arca dois a dois, do jeito que Deus mandou.", ref: "Gênesis 7" },
+  { id: "Ga3mZ6LDNpQ", titulo: "Jonas e a baleia", canal: "Amarelinha", cat: "antigo", inicio: 6, fim: 70,
+    licao: "Deus dá uma nova chance para quem volta para perto dele.", ref: "Jonas 1–3" },
+  { id: "x9ObJU9SGlk", titulo: "O Menino Jesus divide o pão", canal: "Historinhas de Ninar", cat: "jesus", inicio: 4, fim: 70,
+    licao: "Dividir o que temos é um jeito de mostrar amor.", ref: "Atos 20:35" },
+  { id: "kk7HZlPSL8Q", titulo: "Davi e Golias", canal: "Amarelinha", cat: "antigo", inicio: 6, fim: 75,
+    licao: "Com Deus ao lado, até um menino pequeno pode ser muito corajoso.", ref: "1 Samuel 17" },
+  { id: "VVBq2D5hfeE", titulo: "Josué e Calebe", canal: "Salinha das Crianças", cat: "musica", inicio: 6, fim: 75,
+    licao: "Quem confia em Deus não precisa ter medo dos gigantes.", ref: "Números 13–14" },
+  { id: "IhZAPucJsqU", titulo: "Deus fez tudo em 7 dias", canal: "MBK · O Mundo Bíblico Kids", cat: "antigo", inicio: 8, fim: 75,
+    licao: "Deus criou o mundo inteiro com carinho, e criou você também.", ref: "Gênesis 1–2" },
+  { id: "6_RWYceBPZA", titulo: "Jesus, a oferta perfeita", canal: "Salinha das Crianças", cat: "jesus", inicio: 6, fim: 75,
+    licao: "Jesus deu a vida por amor a nós.", ref: "João 3:16" },
+  { id: "OCw-jmYlM4I", titulo: "Daniel na cova dos leões", canal: "Amarelinha", cat: "antigo", inicio: 6, fim: 70,
+    licao: "Daniel orava todos os dias, e Deus fechou a boca dos leões.", ref: "Daniel 6" },
+  { id: "No__NOyBMOk", titulo: "A travessia do Mar Vermelho", canal: "Amarelinha", cat: "antigo", inicio: 6, fim: 75,
+    licao: "Deus abriu um caminho onde parecia não ter saída.", ref: "Êxodo 14" },
+  { id: "NLtPdbhOa6E", titulo: "As dez pragas do Egito", canal: "Salinha das Crianças", cat: "musica", inicio: 6, fim: 75,
+    licao: "Deus mostrou seu poder para libertar o seu povo.", ref: "Êxodo 7–12" },
+  { id: "zoKhatfLYCo", titulo: "Balaão e a jumentinha", canal: "Salinha das Crianças", cat: "valores", inicio: 6, fim: 75,
+    licao: "É melhor ouvir a Deus antes de sair fazendo o que a gente quer.", ref: "Números 22" },
+  { id: "k3nig4JvYcI", titulo: "A história da Arca de Noé", canal: "Amarelinha", cat: "musica", inicio: 6, fim: 75,
+    licao: "Noé obedeceu a Deus mesmo quando ninguém entendia o porquê.", ref: "Gênesis 6" },
+];

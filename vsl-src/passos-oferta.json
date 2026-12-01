@@ -1,0 +1,3 @@
+[
+  { "js": "window.play(); true", "espera": 10000 }
+]
