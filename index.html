@@ -4,27 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Historinhas da Fé</title>
-<meta name="description" content="Historinhas e músicas bíblicas em vídeos curtinhos para crianças de 3 a 8 anos, com lição para a família e limite de tempo de tela.">
+<meta name="description" content="Historinhas e músicas bíblicas em vídeos curtinhos para crianças de 3 a 8 anos, com lição para a família e limite de tempo de tela. R$ 19,90 por mês.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
 <style>
-/* Layout: faixas de largura total com conteúdo em 1200px; topo e preço em "céu noturno", o resto em lavanda clara */
+/* Layout: faixas de largura total com conteúdo em 1200px; topo, preço e fechamento em "céu noturno", o resto em lavanda clara */
 :root{
   --night:#0d0f2b; --night-2:#23265a; --night-line:#34387f;
   --star:#ffd54a; --star-deep:#b8890c; --on-star:#2a1d00;
   --ground:#f7f5ff; --lilac:#ece9ff; --card:#ffffff; --card-line:#e6e2fb;
   --ink:#17183d; --ink-2:#4b4c7a; --ink-3:#5a5c99; --indigo:#2b2f78;
   --cloud:#f6f4ff; --cloud-2:#c9c7ee; --cloud-3:#9b99cc;
-  --heart:#ff5c7a; --ok:#1f8a5c;
+  --heart:#ff5c7a; --ok:#1f8a5c; --no:#c2410c;
   --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body)}
+[hidden]{display:none!important}
 a{color:var(--indigo)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--star);outline-offset:3px;border-radius:12px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
@@ -34,6 +36,7 @@ p{margin:0}
 .lead{font-size:19px;line-height:1.6;color:var(--ink-2)}
 .dark .lead{color:var(--cloud-2)}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-3)}
+.dark .eyebrow{color:var(--star)}
 .hl{color:var(--star)}
 
 /* Navegação */
@@ -42,40 +45,109 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:700;font-size:15px}
 .links a{color:var(--cloud-2);text-decoration:none}
 .links a:hover{color:var(--cloud)}
-.btn{display:inline-block;text-decoration:none;border-radius:999px;font-weight:800}
+.links a.btn-star,.links a.btn-star:hover{color:var(--on-star)}
+.btn{display:inline-block;text-decoration:none;border-radius:999px;font-weight:800;text-align:center}
 .btn-star{background:var(--star);color:var(--on-star);padding:12px 20px}
 .btn-star.big{padding:18px 32px;font-family:var(--display);font-size:20px;box-shadow:0 6px 0 var(--star-deep)}
 .btn-star.big:active{transform:translateY(3px);box-shadow:0 3px 0 var(--star-deep)}
 .btn-ghost{color:var(--cloud);padding:18px 24px;border:2px solid var(--night-line);font-size:17px}
-.btn-indigo{background:var(--indigo);color:#fff;padding:18px 24px;font-family:var(--display);font-size:20px;text-align:center}
-@media (max-width:720px){.links a:not(.btn){display:none}}
+.btn-indigo{background:var(--indigo);color:#fff;padding:18px 24px;font-family:var(--display);font-size:21px}
+@media (max-width:760px){.links a:not(.btn){display:none}}
 
 /* Hero */
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-block:48px 96px}
-.hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px 56px;padding-block:40px 96px}
+.hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px}
 .pill{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--star);border:2px solid var(--night-line);padding:6px 14px;border-radius:999px}
-.hero h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02;font-weight:800}
+.hero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;font-weight:800}
 .hero .lead{font-size:20px;max-width:34em}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.fine{font-size:15px;color:var(--cloud-3);font-weight:700}
-.phone-col{flex:1 1 300px;display:flex;justify-content:center}
-.phone{position:relative;width:300px;max-width:100%;aspect-ratio:300/620;border-radius:46px;background:var(--night);border:10px solid var(--night-2);box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden}
-.phone svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.phone .ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
-.ui-top{padding:22px 16px 0;display:flex;flex-direction:column;gap:10px;background:linear-gradient(rgba(13,15,43,.75),rgba(13,15,43,0))}
-.ui-row{display:flex;justify-content:space-between;align-items:center}
-.ui-brand{font-family:var(--display);font-weight:800;font-size:17px}
-.ui-chip{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:#e6e4ff}
-.ui-chip.on{background:var(--star);color:var(--on-star)}
-.ui-bottom{display:flex;align-items:flex-end;gap:8px;padding:50px 12px 22px 16px;background:linear-gradient(rgba(13,15,43,0),rgba(13,15,43,.92) 40%)}
-.ui-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.ui-info small{font-size:12px;font-weight:800;color:#b4b2dd}
-.ui-info b{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1}
-.ui-info span{font-size:12px;line-height:1.4}
-.ui-info i{font-style:normal;font-size:11px;font-weight:800;color:var(--star)}
-.ui-acts{display:flex;flex-direction:column;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:700;color:var(--cloud-2)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{flex:none}
+
+/* VSL dentro do celular */
+.vsl-col{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.vsl-label{font-size:14px;font-weight:800;color:var(--cloud-2);display:flex;gap:8px;align-items:center}
+.phone{position:relative;width:310px;max-width:100%;aspect-ratio:310/640;border-radius:46px;background:var(--night);border:10px solid var(--night-2);box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden;color:var(--cloud)}
+.vsl{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.scene.on{opacity:1;pointer-events:auto}
+.scene.end.on{z-index:5}
+.scene svg.full{position:absolute;inset:0;width:100%;height:100%}
+.bars{position:absolute;z-index:5;top:14px;left:14px;right:14px;display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.bars i.now b{animation:fill linear forwards}
+.vsl.paused .bars i.now b{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.vsl-top{position:absolute;z-index:5;top:26px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.vsl-top .ui-brand{font-family:var(--display);font-weight:800;font-size:15px}
+.mute{width:38px;height:38px;border-radius:50%;background:rgba(13,15,43,.55);display:grid;place-items:center}
+.caption{position:absolute;z-index:5;left:14px;right:14px;bottom:22px;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2;text-align:center;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.6);min-height:2.4em}
+.caption mark{background:var(--star);color:var(--on-star);padding:0 6px;border-radius:6px}
+.tap{position:absolute;z-index:4;inset:0}
+.poster{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 70% at 50% 20%,#2b2f78 0%,var(--night) 70%);text-align:center;padding:24px}
+.poster h3{font-size:30px;line-height:1.05}
+.poster p{font-size:15px;color:var(--cloud-2);font-weight:700}
+.play{width:88px;height:88px;border-radius:50%;background:var(--star);color:var(--on-star);display:grid;place-items:center;box-shadow:0 8px 0 var(--star-deep);animation:pulse 2s ease-in-out infinite}
+.play svg{margin-left:6px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.pausebadge{position:absolute;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none}
+.pausebadge div{width:80px;height:80px;border-radius:50%;background:rgba(13,15,43,.65);display:grid;place-items:center}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 18%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 12%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 85% 40%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 12% 55%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 60% 30%,#ffd54a99 50%,transparent 51%),radial-gradient(1.5px 1.5px at 35% 70%,#fff7 50%,transparent 51%)}
+.on .stars{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.45}}
+
+/* cenas */
+.feed{position:absolute;left:28px;right:28px;top:96px;bottom:130px;display:flex;flex-direction:column;gap:12px}
+.fc{flex:1;border-radius:22px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;font-family:var(--display);font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.fc.a{background:linear-gradient(160deg,#5aa8ff,#2f63c9)}
+.fc.b{background:linear-gradient(160deg,#ffb36b,#ff6b8b)}
+.fc.c{background:linear-gradient(160deg,#4fd8a0,#1f8a5c)}
+.fc.x{background:repeating-linear-gradient(135deg,#3a3c55 0 14px,#2c2e45 14px 28px);color:#c9c7ee;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:28px}
+.fc.x small{font-family:var(--body);font-size:13px;font-weight:800;color:#ffb4a6}
+.on .feed{animation:feedup 2.6s ease-in-out infinite}
+@keyframes feedup{0%,30%{transform:translateY(0)}50%,80%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+.s2 .fc.x{animation:none}
+.on .fc.x{animation:shake .5s ease 1s 2}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.logo-big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding-bottom:90px}
+.logo-big b{font-family:var(--display);font-weight:800;font-size:34px;line-height:.95;text-align:center}
+.on .logo-big svg{animation:spin 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes spin{from{transform:scale(.3) rotate(-120deg);opacity:0}}
+.ui-acts{position:absolute;right:12px;bottom:130px;display:flex;flex-direction:column;gap:12px}
 .ui-acts span{width:42px;height:42px;border-radius:50%;background:rgba(13,15,43,.6);display:grid;place-items:center}
 .ui-acts span.like{background:var(--heart)}
+.on .ui-acts span.like{animation:pop .6s ease 1.5s}
+@keyframes pop{40%{transform:scale(1.35)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--cloud);color:var(--ink);border-radius:26px 26px 0 0;padding:26px 20px;display:flex;flex-direction:column;gap:10px;transform:translateY(100%);transition:transform .6s cubic-bezier(.2,.8,.2,1) .3s}
+.on .sheet{transform:none}
+.sheet .tag{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-3)}
+.sheet h4{margin:0;font-family:var(--display);font-size:24px;line-height:1.05}
+.sheet p{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.sheet .ref{font-weight:800;color:var(--indigo);font-size:14px}
+.restscene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px 110px;background:radial-gradient(120% 70% at 50% 0%,#2b2f78 0%,var(--night) 60%);text-align:center}
+.moon{width:80px;height:80px;border-radius:50%;box-shadow:-16px 9px 0 0 var(--star);transform:translateX(10px)}
+.on .moon{animation:rise 1s ease}
+@keyframes rise{from{transform:translate(10px,30px);opacity:0}}
+.restscene b{font-family:var(--display);font-size:30px;line-height:1}
+.timer{font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--cloud-2)}
+.checks{position:absolute;left:22px;right:22px;top:90px;display:flex;flex-direction:column;gap:14px}
+.checks div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:18px;padding:14px;font-weight:800;font-size:16px;opacity:0;transform:translateX(-20px)}
+.on .checks div{animation:slidein .45s ease forwards}
+.on .checks div:nth-child(2){animation-delay:.6s}
+.on .checks div:nth-child(3){animation-delay:1.2s}
+@keyframes slidein{to{opacity:1;transform:none}}
+.checks span{width:34px;height:34px;flex:none;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.pricescene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:110px;text-align:center}
+.pricescene small{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--star)}
+.pricescene b{font-family:var(--display);font-weight:800;font-size:62px;line-height:1}
+.pricescene span{font-size:16px;font-weight:700;color:var(--cloud-2)}
+.on .pricescene b{animation:pop .6s ease .2s}
+.endscene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 24px 110px;text-align:center}
+.endscene b{font-family:var(--display);font-size:28px;line-height:1.05}
+.replay{font-weight:800;font-size:14px;color:var(--cloud-2);text-decoration:underline}
 
 /* Cartões e listas */
 section.block{padding-block:88px;display:flex;flex-direction:column;gap:40px}
@@ -85,15 +157,37 @@ section.block{padding-block:88px;display:flex;flex-direction:column;gap:40px}
 .card h3{font-size:23px;font-weight:800}
 .card p,.step p,.feat p{font-size:16px;line-height:1.55;color:var(--ink-2)}
 .icon{width:52px;height:52px;border-radius:16px;background:var(--lilac);display:grid;place-items:center}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
 .step{display:flex;flex-direction:column;gap:10px}
 .step .n{font-family:var(--display);font-weight:800;font-size:64px;line-height:.9;color:var(--indigo)}
 .step h3{font-size:24px;font-weight:800}
 .step p{font-size:17px}
-.stories{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
-.stories li{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid #dcd7fa;border-radius:18px;padding:14px 20px}
-.stories b{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.15}
+
+/* Comparativo */
+.compare-box{overflow-x:auto;border-radius:24px;border:2px solid var(--card-line);background:var(--card)}
+.compare{width:100%;min-width:620px;border-collapse:collapse;font-size:16px}
+.compare th,.compare td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:2px solid var(--card-line)}
+.compare tr:last-child td{border-bottom:0}
+.compare thead th{font-family:var(--display);font-size:19px;font-weight:800}
+.compare thead th.us{background:var(--night);color:var(--cloud)}
+.compare thead th.us span{color:var(--star)}
+.compare td:first-child{font-weight:800;width:26%}
+.compare td.them{color:var(--ink-2)}
+.compare td.us{background:#f4f2ff;font-weight:700}
+.mark{display:inline-flex;gap:8px;align-items:flex-start}
+.mark svg{flex:none;margin-top:2px}
+
+/* Categorias */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cat{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;border:2px solid #dcd7fa}
+.cat h3{font-size:22px}
+.cat p{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.cat .dot{width:12px;height:12px;border-radius:50%}
+.stories{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.stories li{display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid #dcd7fa;border-radius:16px;padding:12px 18px}
+.stories b{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15}
 .stories span{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--ink-3)}
+
 .split{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
 .split > .intro{flex:1 1 360px;min-width:0}
 .feats{flex:999 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
@@ -102,18 +196,41 @@ section.block{padding-block:88px;display:flex;flex-direction:column;gap:40px}
 .feat div{display:flex;flex-direction:column;gap:4px}
 .feat h3{font-size:20px;font-weight:800}
 
+/* Para quem é */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.who .card{gap:14px}
+.who ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;font-weight:700;line-height:1.4}
+.who li{display:flex;gap:10px;align-items:flex-start}
+.who li svg{flex:none;margin-top:1px}
+.card.yes{border-color:#bfe8d3}
+.card.no{border-color:#f3d2c4}
+
 /* Preço */
 .price{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-block:96px}
 .price .intro{flex:999 1 420px;min-width:0}
 .price h2{font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:800}
-.plan{flex:1 1 340px;max-width:420px;background:var(--cloud);color:var(--ink);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:20px;box-shadow:0 10px 0 var(--star)}
-.plan .amount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.plan .amount b{font-family:var(--display);font-weight:800;font-size:52px;line-height:1}
-.plan .amount span{font-size:17px;font-weight:700;color:var(--ink-2)}
+.math{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.math div{background:rgba(255,255,255,.07);border:2px solid var(--night-line);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;min-width:150px}
+.math b{font-family:var(--display);font-size:26px;line-height:1}
+.math span{font-size:14px;font-weight:700;color:var(--cloud-2)}
+.plan{flex:1 1 340px;max-width:440px;background:var(--cloud);color:var(--ink);border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 0 var(--star)}
+.plan .amount{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan .amount small{font-family:var(--display);font-weight:800;font-size:26px}
+.plan .amount b{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.plan .amount span{font-size:18px;font-weight:700;color:var(--ink-2)}
+.plan .per{font-size:15px;font-weight:700;color:var(--ink-3);margin-top:-8px}
 .plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;font-weight:700}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li svg{flex:none}
-.plan small{font-size:14px;color:var(--ink-2);text-align:center;font-weight:600}
+.plan .fine{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;color:var(--ink-2);font-weight:700}
+
+/* Garantia */
+.guarantee{display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:var(--card);border:2px solid var(--card-line);border-radius:28px;padding:36px}
+.seal{flex:none;width:150px;height:150px;border-radius:50%;background:var(--star);color:var(--on-star);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 6px #fff3c4,0 8px 0 var(--star-deep);text-align:center}
+.seal b{font-family:var(--display);font-size:58px;line-height:.85}
+.seal span{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.guarantee div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.guarantee h2{font-size:clamp(28px,3vw,38px);line-height:1.1}
 
 /* Perguntas */
 .faq{max-width:860px}
@@ -121,12 +238,22 @@ section.block{padding-block:88px;display:flex;flex-direction:column;gap:40px}
 details{background:var(--card);border:2px solid var(--card-line);border-radius:20px}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-family:var(--display);font-weight:800;font-size:20px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;line-height:1;color:var(--indigo)}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--indigo);flex:none}
 details[open] summary::after{content:"−"}
 details p{padding:0 24px 22px;font-size:17px;line-height:1.6;color:var(--ink-2)}
 
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-block:40px;font-size:15px;font-weight:700;color:var(--cloud-3)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.final{padding-block:96px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;position:relative}
+.final h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;max-width:16em}
+.final .lead{max-width:34em}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-block:40px;font-size:15px;font-weight:700;color:var(--cloud-3);border-top:2px solid var(--night-2)}
+
+/* Barra fixa no celular */
+.sticky{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(13,15,43,.96);color:var(--cloud);display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+.sticky b{font-family:var(--display);font-size:22px;line-height:1}
+.sticky span{display:block;font-size:12px;font-weight:700;color:var(--cloud-2)}
+.sticky .btn{padding:12px 22px}
+@media (max-width:760px){.sticky.show{display:flex}body{padding-bottom:84px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.checks div{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -140,10 +267,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       </a>
       <div class="links">
         <a href="#como">Como funciona</a>
-        <a href="#historias">Histórias</a>
+        <a href="#dentro">O que tem dentro</a>
         <a href="#pais">Para os pais</a>
         <a href="#preco">Preço</a>
-        <a class="btn btn-star" href="#preco">Quero para meus filhos</a>
+        <a class="btn btn-star" href="#preco">Assinar por R$ 19,90</a>
       </div>
     </nav>
 
@@ -153,50 +280,122 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <h1>A Bíblia em vídeos curtinhos, do jeito que as crianças <span class="hl">já gostam de assistir.</span></h1>
         <p class="lead">Historinhas e músicas bíblicas num feed vertical, como os Reels, só que escolhidas uma a uma. Cada vídeo traz uma lição para conversar em família, e o tempo de tela termina quando você decidir.</p>
         <div class="ctas">
-          <a class="btn btn-star big" href="#preco">Começar agora</a>
+          <a class="btn btn-star big" href="#preco">Quero assinar por R$ 19,90/mês</a>
           <a class="btn btn-ghost" href="app/">Ver demonstração</a>
         </div>
-        <p class="fine">[SEU PREÇO] por mês · Funciona no celular, tablet e computador</p>
+        <div class="trust">
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>7 dias de garantia</span>
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.6"/><path d="M4 4v4.6h4.6"/></svg>Sem fidelidade</span>
+          <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd54a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Celular, tablet e computador</span>
+        </div>
       </div>
 
-      <div class="phone-col">
+      <!-- Mini VSL -->
+      <div class="vsl-col">
+        <span class="vsl-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd54a" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Entenda em menos de 1 minuto</span>
         <div class="phone">
-          <svg class="scene" viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração da arca de Noé com arco-íris, como aparece no app">
-            <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f9a"/><stop offset=".55" stop-color="#ff8f8a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
-            <rect width="280" height="600" fill="url(#ceu)"/>
-            <g fill="none" stroke-width="12" opacity=".85">
-              <path d="M10 330a130 130 0 0 1 260 0" stroke="#ff5c7a"/>
-              <path d="M22 330a118 118 0 0 1 236 0" stroke="#ffd54a"/>
-              <path d="M34 330a106 106 0 0 1 212 0" stroke="#4fd8a0"/>
-              <path d="M46 330a94 94 0 0 1 188 0" stroke="#5aa8ff"/>
-            </g>
-            <rect x="96" y="290" width="88" height="44" rx="6" fill="#8a5a3c"/>
-            <path d="M88 292l52-30 52 30z" fill="#6b4329"/>
-            <rect x="112" y="302" width="16" height="16" rx="3" fill="#ffd54a"/>
-            <rect x="152" y="302" width="16" height="16" rx="3" fill="#ffd54a"/>
-            <path d="M40 334h200l-22 48H62z" fill="#a8693f"/>
-            <path d="M48 350h184" stroke="#7a4a2b" stroke-width="4"/>
-            <path d="M0 380q35-18 70 0t70 0 70 0 70 0v220H0z" fill="#2f63c9"/>
-            <path d="M0 404q35-14 70 0t70 0 70 0 70 0v196H0z" fill="#1f4aa3"/>
-            <circle cx="138" cy="282" r="9" fill="#f6f4ff"/><circle cx="150" cy="281" r="5" fill="#f6f4ff"/>
-          </svg>
-          <div class="ui" aria-hidden="true">
-            <div class="ui-top">
-              <div class="ui-row"><span class="ui-brand">Historinhas <span class="hl">da Fé</span></span><span class="ui-chip">Pais</span></div>
-              <div class="ui-row" style="justify-content:flex-start;gap:6px"><span class="ui-chip on">Tudo</span><span class="ui-chip">Jesus</span><span class="ui-chip">Músicas</span></div>
+          <div class="vsl" id="vsl" aria-label="Vídeo explicativo do Historinhas da Fé">
+            <div class="bars" id="bars" aria-hidden="true"></div>
+            <div class="vsl-top">
+              <span class="ui-brand">Historinhas <span class="hl">da Fé</span></span>
+              <button class="mute" id="vslMute" type="button" aria-label="Desligar a narração"></button>
             </div>
-            <div class="ui-bottom">
-              <div class="ui-info">
-                <small>3Palavrinhas</small>
-                <b>Noé, construa um barcão!</b>
-                <span>Noé obedeceu a Deus mesmo quando ninguém entendia o porquê.</span>
-                <i>Gênesis 6</i>
+
+            <!-- 1: feed -->
+            <div class="scene" data-s="0">
+              <div class="feed" aria-hidden="true">
+                <div class="fc a">Noé e a arca<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
+                <div class="fc b">Davi e Golias<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
+                <div class="fc c">Jonas<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
               </div>
-              <div class="ui-acts">
+            </div>
+            <!-- 2: qualquer coisa -->
+            <div class="scene s2" data-s="1">
+              <div class="feed" aria-hidden="true" style="animation:none">
+                <div class="fc a">Noé e a arca<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>
+                <div class="fc x">???<small>Próximo vídeo: qualquer coisa</small></div>
+                <div class="fc x">???<small>Comentários abertos</small></div>
+              </div>
+            </div>
+            <!-- 3: logo -->
+            <div class="scene" data-s="2">
+              <div class="stars"></div>
+              <div class="logo-big">
+                <svg width="96" height="96" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1c1f4a"/><path d="M17 7l2.9 6 6.6.9-4.8 4.6 1.2 6.5L17 21.9 11.1 25l1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffd54a"/></svg>
+                <b>Historinhas<br><span class="hl">da Fé</span></b>
+              </div>
+            </div>
+            <!-- 4: app -->
+            <div class="scene" data-s="3">
+              <svg class="full" viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f9a"/><stop offset=".55" stop-color="#ff8f8a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+                <rect width="280" height="600" fill="url(#ceu)"/>
+                <g fill="none" stroke-width="12" opacity=".85"><path d="M10 330a130 130 0 0 1 260 0" stroke="#ff5c7a"/><path d="M22 330a118 118 0 0 1 236 0" stroke="#ffd54a"/><path d="M34 330a106 106 0 0 1 212 0" stroke="#4fd8a0"/><path d="M46 330a94 94 0 0 1 188 0" stroke="#5aa8ff"/></g>
+                <rect x="96" y="290" width="88" height="44" rx="6" fill="#8a5a3c"/><path d="M88 292l52-30 52 30z" fill="#6b4329"/>
+                <rect x="112" y="302" width="16" height="16" rx="3" fill="#ffd54a"/><rect x="152" y="302" width="16" height="16" rx="3" fill="#ffd54a"/>
+                <path d="M40 334h200l-22 48H62z" fill="#a8693f"/><path d="M48 350h184" stroke="#7a4a2b" stroke-width="4"/>
+                <path d="M0 380q35-18 70 0t70 0 70 0 70 0v220H0z" fill="#2f63c9"/><path d="M0 404q35-14 70 0t70 0 70 0 70 0v196H0z" fill="#1f4aa3"/>
+              </svg>
+              <div class="ui-acts" aria-hidden="true">
                 <span class="like"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
                 <span><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span>
-                <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg></span>
               </div>
+            </div>
+            <!-- 5: lição -->
+            <div class="scene" data-s="4">
+              <svg class="full" viewBox="0 0 280 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="280" height="600" fill="url(#ceu)"/><path d="M0 380q35-18 70 0t70 0 70 0 70 0v220H0z" fill="#2f63c9"/></svg>
+              <div class="sheet">
+                <span class="tag">Lição de hoje</span>
+                <h4>Noé, construa um barcão!</h4>
+                <p>Noé obedeceu a Deus mesmo quando ninguém entendia o porquê.</p>
+                <span class="ref">Para ler juntos: Gênesis 6</span>
+              </div>
+            </div>
+            <!-- 6: descanso -->
+            <div class="scene" data-s="5">
+              <div class="restscene">
+                <div class="stars"></div>
+                <span class="timer">20 minutos de hoje: concluídos</span>
+                <div class="moon" aria-hidden="true"></div>
+                <b>Hora de <span class="hl">descansar</span></b>
+              </div>
+            </div>
+            <!-- 7: checks -->
+            <div class="scene" data-s="6">
+              <div class="checks">
+                <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Vídeos escolhidos a dedo</div>
+                <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Sem comentários e sem chat</div>
+                <div><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Tempo de tela com fim</div>
+              </div>
+            </div>
+            <!-- 8: preço -->
+            <div class="scene" data-s="7">
+              <div class="stars"></div>
+              <div class="pricescene">
+                <small>Plano Família</small>
+                <b>R$ 19,90</b>
+                <span>por mês · menos de R$ 0,70 por dia</span>
+              </div>
+            </div>
+            <!-- 9: fim -->
+            <div class="scene end" data-s="8">
+              <div class="stars"></div>
+              <div class="endscene">
+                <b>Comece hoje a<br><span class="hl">hora da historinha</span></b>
+                <a class="btn btn-star big" href="#preco" id="vslCta">Assinar agora</a>
+                <button class="replay" id="vslReplay" type="button">Assistir de novo</button>
+              </div>
+            </div>
+
+            <button class="tap" id="vslTap" type="button" aria-label="Pausar ou continuar o vídeo"></button>
+            <p class="caption" id="caption" aria-live="polite"></p>
+            <div class="pausebadge" id="vslPaused" hidden><div><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 4l13 8-13 8z"/></svg></div></div>
+
+            <div class="poster" id="poster">
+              <div class="stars"></div>
+              <button class="play" id="vslPlay" type="button" aria-label="Assistir o vídeo explicativo"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+              <h3>O que é o<br>Historinhas <span class="hl">da Fé?</span></h3>
+              <p>Assista com som · 50 segundos</p>
             </div>
           </div>
         </div>
@@ -206,10 +405,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 </header>
 
 <main>
+  <!-- Problema -->
   <section class="wrap block">
     <div class="intro">
-      <h2 class="h2">Você não precisa mais vigiar o que vem depois do vídeo.</h2>
-      <p class="lead">No YouTube comum, um desenho bíblico pode levar a qualquer coisa no próximo vídeo. Aqui o feed tem começo, meio e fim, e tudo o que aparece nele foi escolhido antes.</p>
+      <span class="eyebrow">O problema</span>
+      <h2 class="h2">Você coloca um desenho da Bíblia. Dez minutos depois, ninguém sabe o que está passando.</h2>
+      <p class="lead">O YouTube comum é feito para prender a atenção, não para ensinar. O próximo vídeo é escolhido por um algoritmo, os comentários ficam abertos e a tela nunca diz "chega por hoje". O Historinhas da Fé foi feito ao contrário.</p>
     </div>
     <div class="cards">
       <div class="card">
@@ -230,37 +431,67 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     </div>
   </section>
 
-  <section class="wrap block" id="como">
-    <h2 class="h2">Como funciona</h2>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Arraste para cima</h3><p>A criança arrasta o dedo e vem a próxima historinha, com trechos curtos de mais ou menos um minuto.</p></div>
-      <div class="step"><span class="n">2</span><h3>Converse sobre a lição</h3><p>Cada vídeo traz uma frase simples e a passagem da Bíblia para ler junto depois.</p></div>
-      <div class="step"><span class="n">3</span><h3>Hora de descansar</h3><p>No fim do tempo combinado o app para sozinho e sugere contar a historinha preferida para alguém.</p></div>
+  <!-- Comparativo -->
+  <section class="wrap block" style="padding-top:0">
+    <div class="intro">
+      <h2 class="h2">YouTube comum ou Historinhas da Fé?</h2>
+    </div>
+    <div class="compare-box">
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col">YouTube comum</th><th scope="col" class="us">Historinhas <span>da Fé</span></th></tr></thead>
+        <tbody>
+          <tr><td>O próximo vídeo</td><td class="them">Escolhido por um algoritmo</td><td class="us"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vem de uma lista revisada</span></td></tr>
+          <tr><td>Comentários</td><td class="them">Abertos, de qualquer pessoa</td><td class="us"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Não existem</span></td></tr>
+          <tr><td>Tempo de tela</td><td class="them">Sem fim, um vídeo puxa o outro</td><td class="us"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Você define, e o app para sozinho</span></td></tr>
+          <tr><td>Conversa em família</td><td class="them">Fica por sua conta</td><td class="us"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lição e versículo em cada vídeo</span></td></tr>
+          <tr><td>Duração</td><td class="them">De segundos a horas</td><td class="us"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Trechos de cerca de 1 minuto</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section class="lilac" id="historias">
+  <!-- Como funciona -->
+  <section class="lilac" id="como">
     <div class="wrap block">
-      <div class="intro">
-        <h2 class="h2">Histórias que atravessam gerações</h2>
-        <p class="lead">Do Gênesis à Páscoa, separadas em Jesus, Antigo Testamento, Músicas e Valores.</p>
+      <h2 class="h2">Como funciona</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Assine e receba o acesso</h3><p>Depois da confirmação do pagamento, o acesso chega no seu e-mail. Abre direto no navegador, sem instalar nada.</p></div>
+        <div class="step"><span class="n">2</span><h3>Defina o tempo de tela</h3><p>Antes de entregar o celular, escolha quantos minutos a criança pode assistir hoje.</p></div>
+        <div class="step"><span class="n">3</span><h3>A criança arrasta para cima</h3><p>Vem uma historinha atrás da outra, todas da Bíblia, em trechos curtinhos.</p></div>
+        <div class="step"><span class="n">4</span><h3>Conversem sobre a lição</h3><p>Cada vídeo traz uma frase simples e a passagem bíblica para ler juntos depois.</p></div>
       </div>
-      <ul class="stories">
-        <li><b>Adão e Eva</b><span>Gênesis 1–2</span></li>
-        <li><b>Noé e a arca</b><span>Gênesis 6–9</span></li>
-        <li><b>Moisés, o bebê na cesta</b><span>Êxodo 2</span></li>
-        <li><b>Davi e Golias</b><span>1 Samuel 17</span></li>
-        <li><b>Jonas e o grande peixe</b><span>Jonas 1–3</span></li>
-        <li><b>Pedro, Tiago e João</b><span>Lucas 5</span></li>
-        <li><b>Jesus acalma a tempestade</b><span>Marcos 4</span></li>
-        <li><b>O filho pródigo</b><span>Lucas 15</span></li>
-        <li><b>A ressurreição de Lázaro</b><span>João 11</span></li>
-        <li><b>Jesus está vivo: a Páscoa</b><span>Lucas 24</span></li>
-      </ul>
     </div>
   </section>
 
-  <section class="wrap block" id="pais">
+  <!-- O que tem dentro -->
+  <section class="wrap block" id="dentro">
+    <div class="intro">
+      <span class="eyebrow">O que tem dentro</span>
+      <h2 class="h2">Histórias que atravessam gerações, separadas para cada momento</h2>
+    </div>
+    <div class="cats">
+      <div class="cat"><span class="dot" style="background:#ff5c7a"></span><h3>Jesus</h3><p>Nascimento, milagres, parábolas e a Páscoa.</p></div>
+      <div class="cat"><span class="dot" style="background:#5aa8ff"></span><h3>Antigo Testamento</h3><p>Criação, Noé, Moisés, Davi, Jonas, Daniel e muito mais.</p></div>
+      <div class="cat"><span class="dot" style="background:#ffd54a"></span><h3>Músicas</h3><p>Louvores infantis para cantar junto, com histórias da Bíblia.</p></div>
+      <div class="cat"><span class="dot" style="background:#4fd8a0"></span><h3>Valores</h3><p>Alegria, gratidão, obediência e amor ao próximo no dia a dia.</p></div>
+    </div>
+    <ul class="stories">
+      <li><b>A criação</b><span>Gênesis 1–2</span></li>
+      <li><b>Noé e a arca</b><span>Gênesis 6–9</span></li>
+      <li><b>Moisés, o bebê na cesta</b><span>Êxodo 2</span></li>
+      <li><b>A travessia do Mar Vermelho</b><span>Êxodo 14</span></li>
+      <li><b>Davi e Golias</b><span>1 Samuel 17</span></li>
+      <li><b>Daniel na cova dos leões</b><span>Daniel 6</span></li>
+      <li><b>Jonas e o grande peixe</b><span>Jonas 1–3</span></li>
+      <li><b>Jesus acalma a tempestade</b><span>Marcos 4</span></li>
+      <li><b>O filho pródigo</b><span>Lucas 15</span></li>
+      <li><b>A ressurreição de Lázaro</b><span>João 11</span></li>
+      <li><b>Jesus está vivo: a Páscoa</b><span>Lucas 24</span></li>
+    </ul>
+  </section>
+
+  <!-- Para os pais -->
+  <section class="wrap block" id="pais" style="padding-top:0">
     <div class="split">
       <div class="intro">
         <span class="eyebrow">Para os pais</span>
@@ -271,42 +502,104 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b2f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg><div><h3>Lição e versículo</h3><p>Uma frase curta e a passagem bíblica em cada vídeo.</p></div></div>
         <div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b2f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><div><h3>Limite de tempo</h3><p>Para continuar, um adulto responde uma continha.</p></div></div>
         <div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b2f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><div><h3>Favoritos da criança</h3><p>Ela guarda as historinhas que mais gostou para rever.</p></div></div>
+        <div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b2f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg><div><h3>Categorias</h3><p>Jesus, Antigo Testamento, Músicas e Valores, para escolher o momento certo.</p></div></div>
         <div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b2f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><div><h3>Sem instalar nada</h3><p>Abre no navegador do celular, do tablet ou do computador.</p></div></div>
+        <div class="feat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2b2f78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.8 2.5-4.6 2.3.5 3.5 2.4 3.5 4.6"/></svg><div><h3>Para a família toda</h3><p>Uma assinatura para usar em quantos aparelhos a família quiser.</p></div></div>
       </div>
     </div>
   </section>
 
+  <!-- Para quem é -->
+  <section class="lilac">
+    <div class="wrap block">
+      <h2 class="h2">É para a sua família?</h2>
+      <div class="who">
+        <div class="card yes">
+          <h3>É para você se…</h3>
+          <ul>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Seu filho já pede celular para ver vídeos</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Você quer que o tempo de tela ensine algo bom</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Quer um assunto para conversar sobre a Bíblia em casa</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Precisa de um jeito fácil de dizer "chega por hoje"</li>
+          </ul>
+        </div>
+        <div class="card no">
+          <h3>Não é para você se…</h3>
+          <ul>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Procura filmes longos ou séries completas</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Quer conteúdo para adolescentes ou adultos</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Prefere deixar a criança no celular sem limite</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preço -->
   <section class="dark" id="preco">
     <div class="wrap price">
       <div class="intro">
+        <span class="eyebrow">Plano Família</span>
         <h2>Uma historinha por noite, <span class="hl">uma tela que sabe a hora de parar.</span></h2>
-        <p class="lead">Um plano só, para a família inteira usar em quantos aparelhos quiser.</p>
+        <p class="lead">Um plano só, para a família inteira, em quantos aparelhos quiser.</p>
+        <div class="math">
+          <div><b>R$ 0,66</b><span>por dia</span></div>
+          <div><b>R$ 4,60</b><span>por semana</span></div>
+          <div><b>7 dias</b><span>de garantia</span></div>
+        </div>
       </div>
       <div class="plan">
-        <span class="eyebrow">Plano Família</span>
-        <div class="amount"><b>[SEU PREÇO]</b><span>/mês</span></div>
+        <span class="eyebrow">Assinatura mensal</span>
+        <div class="amount"><small>R$</small><b>19,90</b><span>/mês</span></div>
+        <p class="per">Cobrado todo mês. Cancele quando quiser.</p>
         <ul>
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todas as historinhas e músicas do feed</li>
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lição e versículo em cada vídeo</li>
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Limite de tempo de tela com trava para adultos</li>
-          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Favoritos da criança</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Favoritos e categorias</li>
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Celular, tablet e computador</li>
         </ul>
         <!-- Troque o href pelo link do seu checkout (Hotmart, Kiwify, Stripe, Mercado Pago…) -->
-        <a class="btn btn-indigo" href="#preco" id="checkout">Assinar agora</a>
-        <small>[GARANTIA OU PERÍODO DE TESTE]</small>
+        <a class="btn btn-indigo" href="#preco" id="checkout">Assinar por R$ 19,90/mês</a>
+        <div class="fine"><span>7 dias de garantia</span><span>Sem fidelidade</span><span>Pagamento seguro</span></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap block faq">
+  <!-- Garantia -->
+  <section class="wrap block">
+    <div class="guarantee">
+      <div class="seal" aria-hidden="true"><b>7</b><span>dias de<br>garantia</span></div>
+      <div>
+        <h2>Experimente sem risco por 7 dias</h2>
+        <p class="lead">Assine, use com seus filhos e veja se faz sentido para a sua casa. Se nos primeiros 7 dias você achar que não é para vocês, devolvemos 100% do valor. Sem perguntas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perguntas -->
+  <section class="wrap block faq" style="padding-top:0">
     <h2 class="h2">Perguntas frequentes</h2>
     <div class="faq-list">
       <details open><summary>Para qual idade é?</summary><p>Para crianças de 3 a 8 anos. Os vídeos são curtos e as lições são frases simples, fáceis de conversar depois.</p></details>
-      <details><summary>Precisa instalar algum aplicativo?</summary><p>Não. O Historinhas da Fé abre no navegador do celular, do tablet ou do computador, e você pode adicionar o atalho na tela inicial.</p></details>
+      <details><summary>Quanto custa?</summary><p>R$ 19,90 por mês, cobrados mensalmente. Não tem taxa de adesão nem fidelidade.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Assim que o pagamento é confirmado, você recebe o link de acesso no e-mail cadastrado. É só abrir no navegador do celular, do tablet ou do computador.</p></details>
+      <details><summary>Precisa instalar algum aplicativo?</summary><p>Não. O Historinhas da Fé abre no navegador, e você pode adicionar o atalho na tela inicial do celular.</p></details>
+      <details><summary>Posso usar em mais de um aparelho?</summary><p>Pode. A assinatura é para a família, então você pode abrir no seu celular, no tablet das crianças e no computador.</p></details>
       <details><summary>É de alguma igreja ou denominação?</summary><p>O conteúdo é cristão e baseado nas histórias da Bíblia, pensado para famílias de diferentes igrejas.</p></details>
       <details><summary>Como funciona o limite de tempo?</summary><p>Você escolhe quanto tempo a criança pode assistir. Quando acaba, o vídeo para e aparece a tela "Hora de descansar". Para liberar mais tempo, um adulto responde uma continha.</p></details>
-      <details><summary>Posso cancelar quando quiser?</summary><p>[SUA POLÍTICA DE CANCELAMENTO]</p></details>
+      <details><summary>Posso cancelar quando quiser?</summary><p>Pode. Não tem fidelidade: você cancela quando quiser e não é cobrado no mês seguinte.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se pedir o cancelamento nesse prazo, devolvemos 100% do valor pago.</p></details>
+    </div>
+  </section>
+
+  <!-- Fechamento -->
+  <section class="dark">
+    <div class="wrap final">
+      <div class="stars"></div>
+      <h2>Hoje à noite, troque a rolagem infinita pela <span class="hl">hora da historinha.</span></h2>
+      <p class="lead">R$ 19,90 por mês, 7 dias de garantia e sem fidelidade.</p>
+      <a class="btn btn-star big" href="#preco">Quero assinar agora</a>
     </div>
   </section>
 </main>
@@ -317,5 +610,90 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <span>[CONTATO] · [CNPJ] · Termos de uso · Privacidade</span>
   </div>
 </footer>
+
+<div class="sticky" id="sticky">
+  <div><b>R$ 19,90<small style="font-size:14px">/mês</small></b><span>7 dias de garantia · sem fidelidade</span></div>
+  <a class="btn btn-star" href="#preco">Assinar</a>
+</div>
+
+<script>
+(() => {
+  // Roteiro da mini VSL: legenda (tela) e fala (narração por voz do navegador)
+  const CENAS = [
+    { leg: "Seu filho ama vídeos curtinhos.", fala: "Seu filho ama vídeos curtinhos: arrasta, assiste, arrasta de novo.", ms: 5000 },
+    { leg: "Mas no YouTube comum, depois de um desenho bíblico, pode vir <mark>qualquer coisa</mark>.", fala: "Mas no YouTube comum, depois de um desenho bíblico, pode vir qualquer coisa.", ms: 5800 },
+    { leg: "Por isso criamos o Historinhas da Fé.", fala: "Por isso criamos o Historinhas da Fé.", ms: 3800 },
+    { leg: "Histórias da Bíblia em vídeos de 1 minuto, num feed igual aos Reels. Só que <mark>escolhido a dedo</mark>.", fala: "Histórias e músicas da Bíblia em vídeos de um minuto, num feed igual ao dos Reels. Só que escolhido a dedo.", ms: 7500 },
+    { leg: "Cada vídeo traz uma lição e o versículo para conversar em família.", fala: "Cada vídeo traz uma lição simples e o versículo, para vocês conversarem em família.", ms: 6000 },
+    { leg: "Você decide o tempo de tela. Quando acaba: <mark>hora de descansar</mark>.", fala: "E quem decide o tempo de tela é você. Quando acaba, aparece: hora de descansar.", ms: 6200 },
+    { leg: "Sem comentários. Sem chat. Sem surpresas.", fala: "Sem comentários, sem chat, sem surpresas.", ms: 4200 },
+    { leg: "Tudo isso por <mark>R$ 19,90</mark> por mês.", fala: "Tudo isso por dezenove e noventa por mês. Menos de setenta centavos por dia.", ms: 5600 },
+    { leg: "", fala: "Toque em assinar e comece hoje a hora da historinha.", ms: 4200 }
+  ];
+  const $ = id => document.getElementById(id);
+  const vsl = $("vsl"), scenes = [...vsl.querySelectorAll(".scene")], cap = $("caption");
+  const bars = CENAS.map(() => { const i = document.createElement("i"); i.append(document.createElement("b")); $("bars").append(i); return i; });
+  const tts = "speechSynthesis" in window;
+  let voz = null, som = true, atual = 0, tocando = false, token = 0;
+
+  function escolherVoz(){
+    if (!tts) return;
+    const vs = speechSynthesis.getVoices();
+    voz = vs.find(v => /pt[-_]BR/i.test(v.lang) && /google|natural|online/i.test(v.name))
+       || vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null;
+  }
+  if (tts) { escolherVoz(); speechSynthesis.onvoiceschanged = escolherVoz; }
+
+  const ICON_ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+  const ICON_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 5M22 9l-5 5"/></svg>';
+  function desenharSom(){ $("vslMute").innerHTML = som ? ICON_ON : ICON_OFF; $("vslMute").setAttribute("aria-label", som ? "Desligar a narração" : "Ligar a narração"); }
+  desenharSom();
+
+  function falar(texto){
+    return new Promise(ok => {
+      if (!som || !tts || !voz) return ok();
+      const u = new SpeechSynthesisUtterance(texto);
+      u.voice = voz; u.lang = voz.lang; u.rate = 1.03; u.pitch = 1.08;
+      u.onend = u.onerror = () => ok();
+      speechSynthesis.speak(u);
+    });
+  }
+  function mostrar(k){
+    scenes.forEach((s, j) => s.classList.toggle("on", j === k));
+    cap.innerHTML = CENAS[k].leg;
+    bars.forEach((b, j) => {
+      b.className = j < k ? "done" : j === k ? "now" : "";
+      const fill = b.firstChild; fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
+      if (j === k) fill.style.animationDuration = CENAS[k].ms + "ms";
+    });
+  }
+  async function rodar(de){
+    const meu = ++token; tocando = true; vsl.classList.remove("paused"); $("vslPaused").hidden = true;
+    for (let k = de; k < CENAS.length; k++) {
+      if (meu !== token) return;
+      atual = k; mostrar(k);
+      await Promise.all([new Promise(r => setTimeout(r, CENAS[k].ms)), falar(CENAS[k].fala)]);
+    }
+    if (meu === token) { tocando = false; bars.forEach(b => b.className = "done"); }
+  }
+  function pausar(){ token++; tocando = false; if (tts) speechSynthesis.cancel(); vsl.classList.add("paused"); $("vslPaused").hidden = false; }
+
+  $("vslPlay").onclick = () => {
+    // a voz precisa começar dentro do clique em alguns celulares
+    if (tts) { speechSynthesis.cancel(); escolherVoz(); }
+    $("poster").hidden = true; rodar(0);
+  };
+  $("vslTap").onclick = () => { if (atual === CENAS.length - 1 && !tocando) return; tocando ? pausar() : rodar(atual); };
+  $("vslMute").onclick = () => { som = !som; desenharSom(); if (!som && tts) speechSynthesis.cancel(); };
+  $("vslReplay").onclick = () => { if (tts) speechSynthesis.cancel(); rodar(0); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && tocando) pausar(); });
+
+  // Barra fixa no celular depois do topo
+  const sticky = $("sticky");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => sticky.classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".hero"));
+  }
+})();
+</script>
 </body>
 </html>
